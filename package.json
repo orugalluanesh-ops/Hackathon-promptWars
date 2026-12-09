@@ -10,7 +10,7 @@
     "dev": "concurrently -k \"npm.cmd run dev:server\" \"npm.cmd run dev:client\"",
     "dev:server": "node --watch server/src/index.ts",
     "dev:client": "vite",
-    "build": "vite build",
+    "build": "vite build && esbuild server/src/app.ts --bundle --platform=node --format=esm --packages=external --outfile=server/dist/app.mjs",
     "preview": "vite preview",
     "start": "node server/src/index.ts",
     "test:api": "node server/src/verify.ts"
