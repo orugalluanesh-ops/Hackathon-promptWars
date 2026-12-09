@@ -132,7 +132,12 @@ export function App() {
     }
     es.onerror = () => setSseConnected(false);
 
+    const fallbackPoll = setInterval(() => {
+      void loadOverview();
+    }, 6000);
+
     return () => {
+      clearInterval(fallbackPoll);
       es.close();
       setSseConnected(false);
     };

@@ -3,6 +3,9 @@
   "version": "3.0.0",
   "description": "ReliefGrid AI — Stage 3 Advanced Multi-Agent AI Swarm & Autonomous Disaster Response Control Center",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "concurrently -k \"npm.cmd run dev:server\" \"npm.cmd run dev:client\"",
     "dev:server": "node --watch server/src/index.ts",
